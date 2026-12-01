@@ -22,6 +22,21 @@ function allSaveFiles(): { name: string; path: string }[] {
 }
 
 describe("parseSaveFile", () => {
+  it("reads the planner data from a version 10 save with a trailing chunk", () => {
+    const original = loadSample();
+    const footerOffset = original.byteLength - 8;
+    // Version 10 adds chunk 12, a counted byte array, before the footer.
+    const extraChunk = Uint8Array.of(12, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 1, 0);
+    const updated = new Uint8Array(original.byteLength + extraChunk.length);
+    updated.set(new Uint8Array(original, 0, footerOffset));
+    updated.set(new TextEncoder().encode("ISAACNGSAVE10R  "));
+    updated.set(extraChunk, footerOffset);
+    updated.set(new Uint8Array(original, footerOffset), footerOffset + extraChunk.length);
+
+    expect(detectVersion(updated.buffer)).toBe("10");
+    expect(parseSaveFile(updated.buffer)).toEqual(parseSaveFile(original));
+  });
+
   it("parses sample save without throwing", () => {
     const data = loadSample();
     expect(() => parseSaveFile(data)).not.toThrow();

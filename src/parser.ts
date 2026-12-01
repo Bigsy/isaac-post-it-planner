@@ -2,7 +2,6 @@ import type { SaveData, BestiaryData } from "./types";
 import { inferDlcLevel } from "./data/dlc";
 
 const MAGIC_PREFIX = "ISAACNGSAVE";
-const SUPPORTED_VERSIONS = ["06", "08", "09"];
 const HEADER_SIZE = 20; // 16 bytes magic (padded to 16) + 4 bytes CRC
 
 // Chunk types that store u8 arrays
@@ -15,7 +14,9 @@ const CHUNKS_BY_VERSION: Record<string, number> = {
   "06": 9,  // Rebirth: no special seeds or bestiary
   "08": 10, // Afterbirth: adds special seed counters
   "09": 11, // Afterbirth+/Repentance: adds bestiary
+  "10": 12, // Updated Repentance+: adds a chunk after the bestiary
 };
+const SUPPORTED_VERSIONS = Object.keys(CHUNKS_BY_VERSION).sort();
 
 export function detectVersion(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -50,7 +51,7 @@ export function parseSaveFile(buffer: ArrayBuffer): SaveData {
 
     if (chunkType === 11) {
       bestiary = parseBestiaryChunk(view, bytes, offset);
-      break; // bestiary is the last chunk
+      break; // The planner uses no chunks after the bestiary.
     }
 
     if (offset + 4 > buffer.byteLength) break;
