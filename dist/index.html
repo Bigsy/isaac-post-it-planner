@@ -1,193 +1,390 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Isaac Post-it Planner - Binding of Isaac Save File Analyzer &amp; Completion Tracker</title>
-  <meta name="description" content="Free tool to analyze your Binding of Isaac: Repentance save file. See completion marks, unlock progress, and get personalized recommendations on what to play next. Supports Rebirth, Afterbirth, AB+, and Repentance+.">
-  <meta name="keywords" content="Binding of Isaac, Repentance, save file analyzer, completion tracker, post-it notes, unlock guide, Isaac planner, achievement tracker, Rebirth, Afterbirth">
-  <link rel="canonical" href="https://isaac.bigsy.uk/">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Isaac Post-it Planner - Binding of Isaac Save File Analyzer &amp;
+      Completion Tracker
+    </title>
+    <meta
+      name="description"
+      content="Free tool to analyze your Binding of Isaac: Repentance save file. See completion marks, unlock progress, and get personalized recommendations on what to play next. Supports Rebirth, Afterbirth, AB+, and Repentance+."
+    />
+    <meta
+      name="keywords"
+      content="Binding of Isaac, Repentance, save file analyzer, completion tracker, post-it notes, unlock guide, Isaac planner, achievement tracker, Rebirth, Afterbirth"
+    />
+    <link rel="canonical" href="https://isaac.bigsy.uk/" />
 
-  <!-- Open Graph (Facebook, Discord, Reddit) -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://isaac.bigsy.uk/">
-  <meta property="og:title" content="Isaac Post-it Planner - Save File Analyzer &amp; Completion Tracker">
-  <meta property="og:description" content="Drop your Isaac .dat save file to see completion marks, unlock progress, and personalized recommendations on what to play next. Works with all DLCs.">
-  <meta property="og:site_name" content="Isaac Post-it Planner">
-  <meta property="og:image" content="https://isaac.bigsy.uk/img/ui/logo.png">
+    <!-- Open Graph (Facebook, Discord, Reddit) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isaac.bigsy.uk/" />
+    <meta
+      property="og:title"
+      content="Isaac Post-it Planner - Save File Analyzer &amp; Completion Tracker"
+    />
+    <meta
+      property="og:description"
+      content="Drop your Isaac .dat save file to see completion marks, unlock progress, and personalized recommendations on what to play next. Works with all DLCs."
+    />
+    <meta property="og:site_name" content="Isaac Post-it Planner" />
+    <meta
+      property="og:image"
+      content="https://isaac.bigsy.uk/img/ui/logo.png"
+    />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Isaac Post-it Planner - Save File Analyzer &amp; Completion Tracker">
-  <meta name="twitter:description" content="Analyze your Binding of Isaac save file. See completion marks, missing unlocks, and get recommendations on what to play next.">
-  <meta name="twitter:image" content="https://isaac.bigsy.uk/img/ui/logo.png">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Isaac Post-it Planner - Save File Analyzer &amp; Completion Tracker"
+    />
+    <meta
+      name="twitter:description"
+      content="Analyze your Binding of Isaac save file. See completion marks, missing unlocks, and get recommendations on what to play next."
+    />
+    <meta
+      name="twitter:image"
+      content="https://isaac.bigsy.uk/img/ui/logo.png"
+    />
 
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Isaac Post-it Planner",
-    "url": "https://isaac.bigsy.uk/",
-    "description": "Analyze your Binding of Isaac: Repentance save file to track completion marks, character unlocks, challenge progress, and get personalized recommendations on what to play next.",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "featureList": [
-      "Save file analysis for all DLCs (Rebirth, Afterbirth, AB+, Repentance+)",
-      "Completion mark tracking per character",
-      "Personalized play-next recommendations",
-      "Character unlock progress",
-      "Challenge completion tracking",
-      "Bestiary progress",
-      "Phase-aware progression guidance"
-    ],
-    "screenshot": "https://isaac.bigsy.uk/img/ui/logo.png",
-    "softwareHelp": {
-      "@type": "CreativeWork",
-      "url": "https://github.com/Bigsy/isaac-post-it-planner"
-    }
-  }
-  </script>
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Isaac Post-it Planner",
+        "url": "https://isaac.bigsy.uk/",
+        "description": "Analyze your Binding of Isaac: Repentance save file to track completion marks, character unlocks, challenge progress, and get personalized recommendations on what to play next.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Save file analysis for all DLCs (Rebirth, Afterbirth, AB+, Repentance+)",
+          "Completion mark tracking per character",
+          "Personalized play-next recommendations",
+          "Character unlock progress",
+          "Challenge completion tracking",
+          "Bestiary progress",
+          "Phase-aware progression guidance"
+        ],
+        "screenshot": "https://isaac.bigsy.uk/img/ui/logo.png",
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://github.com/Bigsy/isaac-post-it-planner"
+        }
+      }
+    </script>
 
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <a href="https://github.com/Bigsy/isaac-post-it-planner" target="_blank" rel="noopener noreferrer" class="github-star">
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
-    Star on GitHub
-  </a>
-  <header>
-    <div class="title-art">
-      <img src="img/ui/postit-wings.png" alt="" class="title-postit">
+    <link rel="icon" type="image/png" href="img/chars/01_isaac.png" />
+    <link
+      rel="preload"
+      href="upheaval.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sketches" aria-hidden="true">
+      <img src="img/ui/ghost.png" alt="" />
+      <img src="img/ui/skull.png" alt="" />
+      <img src="img/ui/sword.png" alt="" />
+      <img src="img/ui/book.png" alt="" />
     </div>
-    <img src="img/ui/logo.png" alt="The Binding of Isaac" class="title-logo">
-    <h1>Post-it Planner</h1>
-    <p class="subtitle">Your save. Your missing marks. Your next unlock. <span id="dlc-badge"></span></p>
-  </header>
+    <header>
+      <h1>
+        <a class="brand" href="./">
+          <img src="img/chars/01_isaac.png" width="48" height="48" alt="" />
+          <span>Isaac <em>Post-it Planner</em></span>
+        </a>
+      </h1>
+      <a
+        href="https://github.com/Bigsy/isaac-post-it-planner"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="github-star"
+        aria-label="Star on GitHub"
+      >
+        <svg
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+          ></path>
+        </svg>
+        <span>Star on GitHub</span>
+      </a>
+      <button id="nav-reupload" class="nav-action" type="button">
+        Load <span>another</span> save
+      </button>
+    </header>
 
-  <main>
-    <section id="upload-section">
-      <div class="landing-intro">
-        <h2>Make your next run count.</h2>
-        <p>Not sure who to play or what to unlock next? Load your save and turn that unfinished post-it into a plan.</p>
-        <div class="landing-benefits">
-          <article>
-            <span class="benefit-number" aria-hidden="true">01</span>
-            <h3>Know what to play next</h3>
-            <p>Get character and boss recommendations based on where you are in the game.</p>
-          </article>
-          <article>
-            <span class="benefit-number" aria-hidden="true">02</span>
-            <h3>Find unlocks worth chasing</h3>
-            <p>See which rewards to prioritise, with item quality ratings and challenges worth tackling.</p>
-          </article>
-          <article>
-            <span class="benefit-number" aria-hidden="true">03</span>
-            <h3>See what's still missing</h3>
-            <p>Check your completion marks, characters and achievements in one place.</p>
-          </article>
+    <main>
+      <section id="upload-section" aria-labelledby="landing-title">
+        <div class="landing-intro">
+          <div class="health" aria-hidden="true">
+            <img src="img/hud/heart.png" alt="" />
+            <img src="img/hud/heart.png" alt="" />
+            <img src="img/hud/heart.png" alt="" />
+          </div>
+          <h2 id="landing-title">Plan your <span>next run.</span></h2>
+          <p class="lead">
+            Load your Binding of Isaac save to see your missing marks, who to
+            play and which unlocks to chase.
+          </p>
+          <div id="drop-zone">
+            <button id="browse-save" type="button">
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 22 22"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1 3h8v2h2v1h10v12h-2v2H1zm2 2v5h2V8h4V7H7V5zm2 6v2H3v5h14v-2h2v-6H7v1z"
+                />
+              </svg>
+              Choose save file
+            </button>
+            <span>or drop your <code>.dat</code> file here</span>
+            <input type="file" id="file-input" accept=".dat" hidden />
+          </div>
+          <div class="save-help">
+            <p>
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <rect x="2.5" y="7" width="11" height="8" rx="1.5" />
+                <path d="M5 7V4.5a3 3 0 0 1 6 0V7M8 10v2" />
+              </svg>
+              Stays on your device
+            </p>
+            <div id="path-helper" class="path-helper"></div>
+          </div>
         </div>
+
+        <aside class="example" aria-label="Example runs">
+          <div class="note">
+            <div class="note-title">
+              <button
+                id="example-prev"
+                type="button"
+                aria-label="Previous example"
+              ></button>
+              <h3>Example run</h3>
+              <button
+                id="example-next"
+                type="button"
+                aria-label="Next example"
+              ></button>
+            </div>
+            <div id="example-run" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </aside>
+      </section>
+
+      <div id="error" class="hidden" role="alert" tabindex="-1"></div>
+
+      <div id="results" class="hidden">
+        <nav class="results-nav" aria-label="Results Sections">
+          <a href="#summary-section">Summary</a>
+          <a href="#path-section">Play Next</a>
+          <a href="#progress-section">Progress</a>
+          <a href="#completion-grid-section">Marks</a>
+          <a href="#challenges-section">Challenges</a>
+          <a href="#greed-machine-section">Donations</a>
+          <a href="#characters-section">Characters</a>
+          <a href="#missing-unlocks-section">Missing Unlocks</a>
+        </nav>
+
+        <section id="summary-section">
+          <h2 class="sr-only">Campaign summary</h2>
+          <div id="summary"></div>
+        </section>
+
+        <section id="path-section">
+          <div class="plan-heading">
+            <h2 tabindex="-1">Play Next</h2>
+            <section
+              id="planner-preferences"
+              aria-label="Run preferences"
+            ></section>
+          </div>
+          <div id="warnings"></div>
+          <div id="tier-1"></div>
+          <div id="tier-2-3"></div>
+          <details
+            id="future-planning"
+            class="tracking-details future-planning"
+          >
+            <summary>
+              Plan further ahead
+              <span>Powerful unlocks, other runs and ongoing goals</span>
+            </summary>
+            <div class="tracking-body">
+              <div id="missing-power"></div>
+              <div id="later-goals"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="boss-milestones-section" class="tracking-section hidden">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/bosses/megasatan.png" alt="" />
+              <h2>Boss Kill Milestones</h2>
+            </summary>
+            <div class="tracking-body">
+              <p class="section-intro">
+                Longer-term milestone unlocks that depend on repeated boss
+                clears.
+              </p>
+              <div id="boss-milestones"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="progress-section">
+          <h2>Progress</h2>
+          <div id="completion-dashboard"></div>
+          <details class="progress-stats-toggle">
+            <summary class="progress-stats-summary">Detailed Stats</summary>
+            <div id="overview"></div>
+          </details>
+        </section>
+
+        <section id="greed-machine-section" class="tracking-section hidden">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/hud/gold-coin.png" alt="" />
+              <h2>Donation Machines</h2>
+            </summary>
+            <div class="tracking-body">
+              <p class="section-intro">
+                Track normal-shop rewards and Greed Machine unlocks from the
+                counters in your save.
+              </p>
+              <div id="greed-machine"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="completion-grid-section" class="tracking-section">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/hud/heart.png" alt="" />
+              <h2>Completion Marks (Base)</h2>
+            </summary>
+            <div class="tracking-body">
+              <div id="completion-grid"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="tainted-section" class="tracking-section">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/hud/skull.png" alt="" />
+              <h2>Completion Marks (Tainted)</h2>
+            </summary>
+            <div class="tracking-body">
+              <div id="tainted-completion-grid"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="challenges-section" class="tracking-section">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/hud/dice.png" alt="" />
+              <h2>Challenges</h2>
+            </summary>
+            <div class="tracking-body">
+              <div id="challenges"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="characters-section" class="tracking-section">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/hud/chest.png" alt="" />
+              <h2>Characters</h2>
+            </summary>
+            <div class="tracking-body">
+              <div id="characters"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="missing-unlocks-section" class="tracking-section">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/hud/gold-key.png" alt="" />
+              <h2>Missing Unlocks</h2>
+            </summary>
+            <div class="tracking-body">
+              <p>
+                Unlocks still locked in the uploaded save, rather than items you
+                have yet to pick up. Reversed tarot cards are separate unlocks
+                from ordinary tarot cards. Load your save again after playing to
+                update this list.
+              </p>
+              <div id="missing-unlocks"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="bestiary-section" class="tracking-section hidden">
+          <details class="tracking-details">
+            <summary>
+              <img src="img/bosses/hush.png" alt="" />
+              <h2>Bestiary</h2>
+            </summary>
+            <div class="tracking-body">
+              <div id="bestiary"></div>
+            </div>
+          </details>
+        </section>
       </div>
-      <div id="drop-zone">
-        <div class="drop-icon" aria-hidden="true">&#128193;</div>
-        <p>Drag &amp; drop your Isaac save <code>.dat</code> file here</p>
-        <button id="browse-save" class="browse-save" type="button">Find my next unlock <span aria-hidden="true">&rarr;</span></button>
-        <p class="hint">Choose a save file to get your personalised plan</p>
-        <input type="file" id="file-input" accept=".dat" hidden>
+    </main>
+
+    <footer>
+      <p class="compatibility">
+        <span>Rebirth</span> <span>Afterbirth</span> <span>Afterbirth+</span>
+        <span>Repentance</span> <span>Repentance+</span>
+      </p>
+      <p class="local-only">
+        All data stays in your browser. Nothing is uploaded.
+      </p>
+      <div class="party" aria-hidden="true">
+        <img src="img/chars/02_magdalene.png" alt="" />
+        <img src="img/chars/03_cain.png" alt="" />
+        <img src="img/chars/04_judas.png" alt="" />
+        <img src="img/chars/05_eve.png" alt="" />
+        <img src="img/chars/08_azazel.png" alt="" />
       </div>
-      <p class="landing-reassurance">Your save stays on your device. Nothing is uploaded or changed.</p>
-      <p class="landing-compatibility">From your first Mom kill to the road to Dead God.<br>Supports Rebirth, Afterbirth, Afterbirth+, Repentance and Repentance+.</p>
-      <div id="path-helper" class="path-helper"></div>
-    </section>
+    </footer>
 
-    <div id="error" class="hidden"></div>
-
-    <div id="results" class="hidden">
-      <nav class="results-nav" aria-label="Results Sections">
-        <a href="#summary-section">Summary</a>
-        <a href="#path-section">Play Next</a>
-        <a href="#progress-section">Progress</a>
-        <a href="#greed-machine-section">Donations</a>
-        <a href="#characters-section">Characters</a>
-        <a href="#missing-unlocks-section">Missing Unlocks</a>
-        <button id="nav-reupload" class="nav-action" type="button">Load another save</button>
-      </nav>
-
-      <section id="summary-section">
-        <h2>Summary</h2>
-        <div id="summary"></div>
-      </section>
-
-      <section id="path-section">
-        <h2>Play Next</h2>
-        <div id="warnings"></div>
-        <div id="tier-1"></div>
-        <div id="tier-2-3"></div>
-      </section>
-
-      <section id="boss-milestones-section" class="hidden">
-        <h2>Boss Kill Milestones</h2>
-        <p class="section-intro">Longer-term milestone unlocks that depend on repeated boss clears.</p>
-        <div id="boss-milestones"></div>
-      </section>
-
-      <section id="progress-section">
-        <h2>Progress</h2>
-        <div id="completion-dashboard"></div>
-        <details class="progress-stats-toggle" open>
-          <summary class="progress-stats-summary">Detailed Stats</summary>
-          <div id="overview"></div>
-        </details>
-      </section>
-
-      <section id="greed-machine-section" class="hidden">
-        <h2>Donation Machines</h2>
-        <p class="section-intro">Track normal-shop rewards and Greed Machine unlocks from the counters in your save.</p>
-        <div id="greed-machine"></div>
-      </section>
-
-      <section id="completion-grid-section">
-        <h2>Completion Marks (Base)</h2>
-        <div id="completion-grid"></div>
-      </section>
-
-      <section id="tainted-section">
-        <h2>Completion Marks (Tainted)</h2>
-        <div id="tainted-completion-grid"></div>
-      </section>
-
-      <section id="challenges-section">
-        <h2>Challenges</h2>
-        <div id="challenges"></div>
-      </section>
-
-      <section id="characters-section">
-        <h2>Characters</h2>
-        <div id="characters"></div>
-      </section>
-
-      <section id="missing-unlocks-section">
-        <h2>Missing Unlocks</h2>
-        <p>Unlocks still locked in the uploaded save, rather than items you have yet to pick up. Reversed tarot cards are separate unlocks from ordinary tarot cards. Load your save again after playing to update this list.</p>
-        <div id="missing-unlocks"></div>
-      </section>
-
-      <section id="bestiary-section" class="hidden">
-        <h2>Bestiary</h2>
-        <div id="bestiary"></div>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <p>All data stays in your browser. Nothing is uploaded.</p>
-  </footer>
-
-  <script src="bundle.js"></script>
-</body>
+    <script src="bundle.js"></script>
+  </body>
 </html>

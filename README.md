@@ -4,16 +4,16 @@
 
 A client-side web app that reads your Binding of Isaac save file and tells you what to focus on next. Existing tools show what you *have* — this one tells you what to *do*.
 
-Drop your save file in the browser. Nothing is uploaded; everything runs locally.
+Use the arrows on the pinned note to preview example runs. Choose or drop a save file to get your own plan. Your save stays on your device.
 
 ## What it shows
 
 - **DLC detection** — auto-detects supported save versions from Rebirth through Repentance+ and filters all content to your DLC level
 - **Play Next** — achievable reward-first choices: Best power unlock, Easier useful run, and Progress toward a major unlock when suitable distinct options exist. Additional alternatives and lower-priority targets remain expandable.
-- **Powerful unlocks you're missing** — a separate reviewed catalog with benefits, unlock methods, prerequisites, and Available now / Needs setup / Long-term / Excluded by your preferences status.
+- **Plan further ahead** — an expandable reviewed catalog with benefits, unlock methods, prerequisites, and Available now / Needs setup / Long-term / Excluded by your preferences status.
 - **Session preferences** — Power unlocks (default) or Completion, avoided characters, and no timed runs. Changes reanalyse the loaded save immediately; Reset clears the controls.
-- **Ongoing goals** — daily reminders and donation grinds stay visible outside the next-run competition.
-- **Summary** — overall completion plus a compact featured-pick card that points at the #1 action without duplicating the full recommendation card
+- **Ongoing goals** — daily reminders and donation grinds live under Plan further ahead, alongside other runs and lower-priority targets.
+- **Summary** — compact achievement progress and expandable phase criteria; detailed stats live under Progress.
 - **Completion grid** — character x boss table with colour-coded marks and wiki-linked headers; separate grids for base (13 bosses) and tainted (7 bundled categories) characters
 - **Character unlocks** — base and tainted, with how-to-unlock for locked ones
 - **Challenges** — all 45, sorted by completion status, with reward wiki links
@@ -21,9 +21,11 @@ Drop your save file in the browser. Nothing is uploaded; everything runs locally
   - 8 categories: Items, Characters, Cards & Runes, Challenges, Starting Items, Co-op Babies, Stages & Bosses, Milestones
   - Per-category progress bars
   - Wiki links for each missing achievement
-  - Collapsible sections that auto-expand when close to completion
+  - Collapsible sections for each category
 - **Bestiary** — collapsible boss/enemy tables with encounter, kill, hit, and death counts (Repentance+ saves)
 - **Wiki links** — names throughout the UI link to the Binding of Isaac wiki
+
+Tracking tables start collapsed to keep your next run in focus. Select a progress card or a section link to open the corresponding tracker.
 
 ## How recommendations work
 

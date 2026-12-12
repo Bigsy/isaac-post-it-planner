@@ -1,19 +1,24 @@
-import { parseSaveFile } from "./parser";
 import { analyze } from "./analyzer";
-import { renderResults, showError, clearError } from "./ui";
+import { parseSaveFile } from "./parser";
+import { DEFAULT_PREFERENCES } from "./planner-scoring";
 import {
   detectSavePathPlatform,
   getOrderedSavePathGroups,
   type SavePathPlatform,
 } from "./save-paths";
+import type { PlannerPreferences, SaveData } from "./types";
+import { clearError, renderResults, showError } from "./ui";
+import { wireExamples } from "./ui/examples";
+import { wireResultsNavigation } from "./ui/navigation";
+import { renderPreferences } from "./ui/preferences";
+import { escapeHtmlAttr } from "./ui/shared";
 
-import type { SaveData, PlannerPreferences } from "./types";
-import { DEFAULT_PREFERENCES } from "./planner-scoring";
 let currentSave: SaveData | undefined;
 let preferences: PlannerPreferences = {
   ...DEFAULT_PREFERENCES,
   avoidedCharacters: [],
 };
+
 function refreshAnalysis(): void {
   if (!currentSave) return;
   const result = analyze(currentSave, {
@@ -21,44 +26,10 @@ function refreshAnalysis(): void {
     preferences,
   });
   renderResults(result);
-  let controls = document.getElementById("planner-preferences");
-  if (!controls) {
-    controls = document.createElement("section");
-    controls.id = "planner-preferences";
-    document.getElementById("tier-1")?.before(controls);
-  }
-  const characters = [
-    ...result.completionGrid,
-    ...result.taintedCompletionGrid,
-  ].map((c) => c.name);
-  controls.innerHTML = `<h3>Choose your next run</h3><label>Objective <select id="planner-objective"><option value="power" ${preferences.objective === "power" ? "selected" : ""}>Power unlocks</option><option value="completion" ${preferences.objective === "completion" ? "selected" : ""}>Completion</option></select></label>
-    <label><input type="checkbox" id="planner-no-timed" ${preferences.noTimedRuns ? "checked" : ""}> Avoid timed runs</label>
-    <details><summary>Avoid characters this session (${preferences.avoidedCharacters.length})</summary><div class="character-preferences">${characters.map((c, i) => `<label><input id="avoid-character-${i}" type="checkbox" data-avoid-character="${escapeHtmlAttr(c)}" ${preferences.avoidedCharacters.includes(c) ? "checked" : ""}> ${escapeHtmlAttr(c)}</label>`).join("")}</div></details>
-    <button type="button" id="planner-reset">Reset preferences</button>`;
-  controls.onchange = (event) => {
-    const target = event.target as HTMLInputElement;
-    if (target.id === "planner-objective")
-      preferences.objective = target.value as PlannerPreferences["objective"];
-    if (target.id === "planner-no-timed")
-      preferences.noTimedRuns = target.checked;
-    if (target.dataset.avoidCharacter)
-      preferences.avoidedCharacters = target.checked
-        ? [...preferences.avoidedCharacters, target.dataset.avoidCharacter]
-        : preferences.avoidedCharacters.filter(
-            (c) => c !== target.dataset.avoidCharacter,
-          );
-    const open = controls!.querySelector("details")!.open;
+  renderPreferences(result, (nextPreferences) => {
+    preferences = nextPreferences;
     refreshAnalysis();
-    if (open)
-      document.querySelector<HTMLDetailsElement>(
-        "#planner-preferences details",
-      )!.open = true;
-    document.getElementById(target.id)?.focus({ preventScroll: true });
-  };
-  document.getElementById("planner-reset")!.onclick = () => {
-    preferences = { ...DEFAULT_PREFERENCES, avoidedCharacters: [] };
-    refreshAnalysis();
-  };
+  });
 }
 
 function setLoadingState(loading: boolean): void {
@@ -86,6 +57,10 @@ function handleFile(file: File): void {
     try {
       currentSave = parseSaveFile(reader.result as ArrayBuffer);
       refreshAnalysis();
+      document
+        .querySelector<HTMLElement>(".plan-heading h2")
+        ?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
     } catch (e) {
       showError(e instanceof Error ? e.message : "Failed to parse save file");
     } finally {
@@ -113,14 +88,6 @@ function copyToClipboard(text: string): Promise<void> {
   document.execCommand("copy");
   document.body.removeChild(ta);
   return Promise.resolve();
-}
-
-function escapeHtmlAttr(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
 }
 
 function pickerTip(platform: SavePathPlatform): string {
@@ -188,7 +155,7 @@ function renderPathHelper(): void {
 
   container.innerHTML = `
     <details class="path-helper-toggle">
-      <summary class="path-helper-summary">Can't find your save file?</summary>
+      <summary class="path-helper-summary">Where's my save?</summary>
       <div class="path-helper-body">
         <p class="path-label">Common save folders:</p>
         <div class="path-groups">${groupHtml}</div>
@@ -221,8 +188,10 @@ function init(): void {
   const fileInput = document.getElementById("file-input") as HTMLInputElement;
 
   renderPathHelper();
+  wireExamples();
+  wireResultsNavigation();
 
-  // "Load another save" button in sticky nav
+  // "Load another save" button in the header
   const reuploadBtn = document.getElementById("nav-reupload");
   if (reuploadBtn) {
     reuploadBtn.addEventListener("click", () => fileInput.click());
